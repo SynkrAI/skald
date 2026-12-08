@@ -1,0 +1,32 @@
+
+services:
+  skald:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+
+    restart: unless-stopped
+    stop_grace_period: 60s
+
+    expose:
+      - "8080"
+
+    volumes:
+      - skald-data:/var/lib/skald
+
+    environment:
+      SKALD_SITE: "${SKALD_SITE}"
+      SKALD_HOSTS: "${SKALD_HOSTS}"
+      SKALD_BASE_URL: "${SKALD_BASE_URL}"
+      SKALD_TIMEZONE: "Asia/Kolkata"
+      SKALD_INGEST: "true"
+      SKALD_LOG_DIR: "/var/lib/skald/ingest/${SKALD_SITE}"
+      SKALD_TRUSTED_PROXIES: "private"
+      SKALD_REAL_IP_HEADER: "X-Forwarded-For"
+      SKALD_KEEP_IPS: "0"
+      SKALD_IDENTITY: "anonymous"
+      SKALD_BEACON_ORIGINS: "${SKALD_BEACON_ORIGINS:-}"
+      SKALD_MCP: "false"
+
+volumes:
+  skald-data:
