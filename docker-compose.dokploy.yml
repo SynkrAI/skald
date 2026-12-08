@@ -13,6 +13,7 @@ services:
 
     volumes:
       - skald-data:/var/lib/skald
+      - ../files/geoip:/geoip:ro
 
     environment:
       SKALD_SITE: "${SKALD_SITE}"
@@ -27,6 +28,7 @@ services:
       SKALD_IDENTITY: "anonymous"
       SKALD_BEACON_ORIGINS: "${SKALD_BEACON_ORIGINS:-}"
       SKALD_MCP: "false"
+      SKALD_COUNTRY_DB: "/geoip/dbip-country-lite.mmdb"
 
 volumes:
   skald-data:
